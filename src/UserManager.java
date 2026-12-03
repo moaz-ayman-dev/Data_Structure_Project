@@ -1,5 +1,16 @@
 public class UserManager {
 
+    public User getUserById(int id) {
+        UserNode current = usersHead;
+        while (current != null) {
+            if (current.user.id == id) {
+                return current.user;
+            }
+            current = current.next;
+        }
+        return null;
+    }
+
     private UserNode usersHead; // hna en el usersHead bdayt el singly linked list ll users
     private int nextID; // enma hna el nextID rkm mmyz lkl user bdayta mn 100
 
