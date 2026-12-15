@@ -78,4 +78,32 @@ public class UserManager {
         System.out.println("User not found!");
         return null; // hna 3mltha bra 3shan yb'a m3na kda ene lfet 3la kl el loop w ml'tsh el user f yrg3 null
     }
+    public java.util.List<User> getAllUsers() {
+    java.util.List<User> list = new java.util.ArrayList<>();
+    UserNode current = usersHead;
+    while (current != null) {
+        list.add(current.user);
+        current = current.next;
+    }
+    return list;
+}
+
+public void restoreUsers(java.util.List<User> users) {
+    usersHead = null;
+    nextID = 100;
+    UserNode tail = null;
+    for (User u : users) {
+        UserNode node = new UserNode(u);
+        if (usersHead == null) {
+            usersHead = node;
+            tail = node;
+        } else {
+            tail.next = node;
+            tail = node;
+        }
+        if (u.id >= nextID) {
+            nextID = u.id + 1;
+        }
+    }
+}
 }
