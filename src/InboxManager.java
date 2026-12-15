@@ -15,10 +15,9 @@ public class InboxManager {
             System.out.println("Invalid message!");
             return;
         }
-        if (msg.isFavorite) {
+        if (favorites.contains(msg)) {
             System.out.println("Already added to favorites!");
         } else {
-            msg.isFavorite = true;
             favorites.add(msg);
             System.out.println("Added to favorites!");
         }
@@ -41,7 +40,7 @@ public class InboxManager {
             return null;
         }
         Message oldest = favorites.poll();
-        oldest.isFavorite = false;
+        
         return oldest;
     }
 
@@ -82,10 +81,10 @@ public class InboxManager {
         boolean found = false;
 
         for (Message msg : current.receivedMessages) {
-            if (msg.receiverId == current.id && msg.senderId == contactId) {
-                System.out.println("From ID: " + msg.senderId);
-                System.out.println("Message: " + msg.content);
-                System.out.println("Time: " + msg.timestamp);
+            if (msg.getReceiverId() == current.id && msg.getSenderId() == contactId) {
+                System.out.println("From ID: " + msg.getSenderId());
+                System.out.println("Message: " + msg.getText());
+                System.out.println("Time: " + msg.getFormattedTimestamp());
                 System.out.println("-------------------------");
                 found = true;
             }
