@@ -44,6 +44,7 @@ public class UserManager {
         }
         User newUser = new User(nextID, username, password); //hna b'a bnadi 3la el constructor bta3 el class User 3shan n3ml user gdid in memory
                                                              //tb leh eltrtib dh? 3shan td5l el 7aga beltrtib el mazbot bta3 el user id thma username thma password
+        System.out.println("Registered! Your ID is: " + newUser.id);
         nextID ++; //hna b'a bn3ml ID gdid ll mst5dm el gdid ele hy5sh b3d el user ele lsa m3mol f el user el b3d dh ya5d b'a ID 101 w hakza
 
         UserNode newNode = new UserNode(newUser);//bn7t User el gdid da5l 3o'da UserNode lrbtha bel linked list
