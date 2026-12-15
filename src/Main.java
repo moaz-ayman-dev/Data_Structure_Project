@@ -4,6 +4,8 @@ public class Main {
     public static void main(String[] args) {
 
         UserManager userManager = new UserManager(); //b3ml object mn el UserManager 3shan a'dar astd3i el methods bta3ti mn hnak
+        FileManager fileManager = new FileManager();
+        userManager.restoreUsers(fileManager.loadUsers());
 
         Scanner scanner = new Scanner(System.in);
         //hna ana 3mlt 7aga zy wagha tr7ibya ll user b ka'mt e5tyarat 3shan nshof el action el user hy3mlo
@@ -26,6 +28,7 @@ public class Main {
  
             boolean isRegistered = userManager.registerUser(username, password);//hna b3ml b'a user gdid b username w password godad
             if (isRegistered){
+                fileManager.saveUsers(userManager.getAllUsers());
                 System.out.println("Now one step left ahead of us!");
                 System.out.println("Login into your new account!");
                 System.out.print("Enter your username: ");
@@ -93,6 +96,7 @@ public class Main {
                                 User.ContactNode newNode = new User.ContactNode(new Contact(targetId, 0));
                                 newNode.next = loggedInUser.contactsHead;
                                 loggedInUser.contactsHead = newNode;
+                                fileManager.saveUsers(userManager.getAllUsers());
                                 System.out.println("Contact added successfully! (" + targetUser.username + " | ID: " + targetId + ")");
                            }
                          }
@@ -108,6 +112,7 @@ public class Main {
 
                     }
                    else if (userChoice == 5) {
+                        fileManager.saveUsers(userManager.getAllUsers());
                         System.out.println("Logged out successfully!");
                     }
                 }
