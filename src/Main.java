@@ -66,7 +66,37 @@ public class Main {
                     scanner.nextLine();
 
                     if (userChoice == 1) {
-                        
+                        System.out.print("Enter contact User ID: ");
+                        int targetId = scanner.nextInt();
+                        scanner.nextLine();
+
+                         if (targetId == loggedInUser.id) {
+                          System.out.println("You cannot add yourself as a contact!");
+                           } else {
+                               User targetUser = userManager.getUserById(targetId);
+                             if (targetUser == null) {
+                             System.out.println("User with ID " + targetId + " not found!");
+                             } else {
+                            boolean alreadyExists = false;
+                            User.ContactNode current = loggedInUser.contactsHead;
+                                while (current != null) {
+                              if (current.contact.contactId == targetId) {
+                                alreadyExists = true;
+                               break;
+                          }
+                            current = current.next;
+                           }
+
+                            if (alreadyExists) {
+                                System.out.println("This user is already in your contacts!");
+                               } else {
+                                User.ContactNode newNode = new User.ContactNode(new Contact(targetId, 0));
+                                newNode.next = loggedInUser.contactsHead;
+                                loggedInUser.contactsHead = newNode;
+                                System.out.println("Contact added successfully! (" + targetUser.username + " | ID: " + targetId + ")");
+                           }
+                         }
+                       }
                     }
                    else if (userChoice == 2) {
 
