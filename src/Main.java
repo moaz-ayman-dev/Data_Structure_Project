@@ -144,7 +144,7 @@ public class Main {
                 } else if (userChoice == 3) {
                     System.out.print("Enter Contact ID to view messages from: ");
                     int contactId = scanner.nextInt();
-                    scanner.nextLine(); // clear the newline
+                    scanner.nextLine(); // bms7 el enter
 
                     inboxManager.viewReceivedMessages(loggedInUser, contactId);
                 } else if (userChoice == 4) {
@@ -161,7 +161,7 @@ public class Main {
                         if (loggedInUser.receivedMessages.isEmpty()) {
                             System.out.println("No received messages to favorite!");
                         } else {
-                            // Show numbered received messages
+                            // b3red el rasayel b arqam
                             for (int i = 0; i < loggedInUser.receivedMessages.size(); i++) {
                                 System.out.println((i + 1) + ". " + loggedInUser.receivedMessages.get(i));
                             }
