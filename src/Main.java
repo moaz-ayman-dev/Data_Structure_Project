@@ -37,6 +37,7 @@ public class Main {
             boolean isRegistered = userManager.registerUser(username, password);//hna b3ml b'a user gdid b username w password godad
             if (isRegistered) {
                 fileManager.saveUsers(userManager.getAllUsers());
+                System.out.println("----------------------------------------");
                 System.out.println("Now one step left ahead of us!");
                 System.out.println("Login into your new account!");
                 System.out.print("Enter your username: ");
@@ -63,6 +64,7 @@ public class Main {
         if (loggedInUser != null) {
             System.out.println("Login Successful! Welcome " + loggedInUser.username);
             System.out.println("Your ID is: " + loggedInUser.id);
+            System.out.println("----------------------------------------");
             int userChoice = 0;
             while (userChoice != 5) {
                 System.out.println("1. Add a Contact");
@@ -185,6 +187,7 @@ public class Main {
                     fileManager.saveFavorites(inboxManager.favorites);
                     System.out.println("Logged out successfully!");
                 }
+                System.out.println("----------------------------------------");
             }
         } else if (choice == 1 || choice == 2) {
             System.out.println("Invalid Username or Password");
