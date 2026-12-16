@@ -39,10 +39,10 @@ public class MessageManager {
         }
 
         String cleanedText = text.trim();
-        // فحص وتشفير الكلمات المسيئة عبر ProfanityFilter (العضو الرابع) قبل إنشاء الرسالة
+        // فحص الكلمات المسيئة عبر ProfanityFilter (العضو الرابع) ومنع الإرسال قبل إنشاء الرسالة
         if (profanityFilter != null && profanityFilter.containsBadWord(cleanedText)) {
-            System.out.println("Warning: Inappropriate words were detected and masked.");
-            cleanedText = profanityFilter.sanitizeText(cleanedText);
+            System.out.println("Message blocked: Inappropriate words were detected!");
+            return false;
         }
 
         // إنشاء كائن الرسالة الجديدة برقم تسلسلي ووقت الإرسال الحالي
