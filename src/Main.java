@@ -1,4 +1,3 @@
-
 import java.util.Scanner;
 
 public class Main {
@@ -7,6 +6,8 @@ public class Main {
 
         InboxManager inboxManager = new InboxManager(); //& member 3
         UserManager userManager = new UserManager(); //b3ml object mn el UserManager 3shan a'dar astd3i el methods bta3ti mn hnak
+        ProfanityFilter profanityFilter = new ProfanityFilter();
+        MessageManager messageManager = new MessageManager(userManager, inboxManager, profanityFilter);
         FileManager fileManager = new FileManager();
         userManager.restoreUsers(fileManager.loadUsers());
 
@@ -70,6 +71,14 @@ public class Main {
                 scanner.nextLine();
 
                 if (userChoice == 1) {
+                    // System.out.print("Available User IDs: ");
+                    // for (User u : userManager.getAllUsers()) {
+                    //     if (u.id != loggedInUser.id) {
+                    //         System.out.print(u.id + " ");
+                    //     }
+                    // }
+                    // System.out.println();
+
                     System.out.print("Enter contact User ID: ");
                     int targetId = scanner.nextInt();
                     scanner.nextLine();
@@ -98,13 +107,36 @@ public class Main {
                                 newNode.next = loggedInUser.contactsHead;
                                 loggedInUser.contactsHead = newNode;
                                 fileManager.saveUsers(userManager.getAllUsers());
-                                System.out.println("Contact added successfully! | ID: " + targetId + ")");
+                                System.out.println("Contact added successfully! | ID: " + targetId);
                             }
                         }
                     }
                 } else if (userChoice == 2) {
-
                     inboxManager.viewContactsSorted(loggedInUser);
+
+                    System.out.println("\n1. Send a Message");
+                    System.out.println("2. Undo Last Sent Message");
+                    System.out.println("3. View Sent Messages (Latest to Oldest)");
+                    System.out.println("4. Back");
+                    System.out.print("Choice: ");
+                    int msgChoice = scanner.nextInt();
+                    scanner.nextLine();
+
+                    if (msgChoice == 1) {
+                        System.out.print("Enter Receiver ID: ");
+                        int receiverId = scanner.nextInt();
+                        scanner.nextLine();
+                        System.out.print("Enter your message: ");
+                        String text = scanner.nextLine();
+
+                        messageManager.sendMessage(loggedInUser.id, receiverId, text);
+                    } else if (msgChoice == 2) {
+                        messageManager.undoLastSentMessage(loggedInUser.id);
+                    } else if (msgChoice == 3) {
+                        messageManager.viewSentMessages(loggedInUser.id);
+                    } else if (msgChoice != 4) {
+                        System.out.println("Invalid choice!");
+                    }
                 } else if (userChoice == 3) {
                     System.out.print("Enter Contact ID to view messages from: ");
                     int contactId = scanner.nextInt();
