@@ -1,3 +1,4 @@
+
 import java.util.Scanner;
 
 public class Main {
@@ -10,6 +11,9 @@ public class Main {
         MessageManager messageManager = new MessageManager(userManager, inboxManager, profanityFilter);
         FileManager fileManager = new FileManager();
         userManager.restoreUsers(fileManager.loadUsers());
+        int maxMsgId = fileManager.loadMessages(userManager);
+        messageManager.setNextMessageId(maxMsgId + 1);
+        fileManager.loadFavorites(inboxManager, userManager.getAllUsers());
 
         Scanner scanner = new Scanner(System.in);
         //hna ana 3mlt 7aga zy wagha tr7ibya ll user b ka'mt e5tyarat 3shan nshof el action el user hy3mlo
@@ -177,6 +181,8 @@ public class Main {
                     }
                 } else if (userChoice == 5) {
                     fileManager.saveUsers(userManager.getAllUsers());
+                    fileManager.saveMessages(userManager.getAllUsers());
+                    fileManager.saveFavorites(inboxManager.favorites);
                     System.out.println("Logged out successfully!");
                 }
             }
