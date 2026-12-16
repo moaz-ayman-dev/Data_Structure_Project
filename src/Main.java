@@ -70,6 +70,14 @@ public class Main {
                 scanner.nextLine();
 
                 if (userChoice == 1) {
+                    // System.out.print("Available User IDs: ");
+                    // for (User u : userManager.getAllUsers()) {
+                    //     if (u.id != loggedInUser.id) {
+                    //         System.out.print(u.id + " ");
+                    //     }
+                    // }
+                    // System.out.println();
+
                     System.out.print("Enter contact User ID: ");
                     int targetId = scanner.nextInt();
                     scanner.nextLine();
