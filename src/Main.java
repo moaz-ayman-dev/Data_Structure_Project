@@ -68,7 +68,7 @@ public class Main {
                 System.out.println("1. Add a Contact");
                 System.out.println("2. View Contacts and Send a Message");
                 System.out.println("3. View Received Messages");
-                System.out.println("4: View Favourite Messages");
+                System.out.println("4: View Favourite Messages Menu");
                 System.out.println("5: Logout!");
                 System.out.println("Enter your Choice: ");
                 userChoice = scanner.nextInt();
