@@ -39,7 +39,11 @@ public class MessageManager {
         }
 
         String cleanedText = text.trim();
-        // مكان ربط فلتر الكلمات المسيئة (العضو الرابع) قبل إنشاء الرسالة
+        // فحص وتشفير الكلمات المسيئة عبر ProfanityFilter (العضو الرابع) قبل إنشاء الرسالة
+        if (profanityFilter != null && profanityFilter.containsBadWord(cleanedText)) {
+            System.out.println("Warning: Inappropriate words were detected and masked.");
+            cleanedText = profanityFilter.sanitizeText(cleanedText);
+        }
 
         // إنشاء كائن الرسالة الجديدة برقم تسلسلي ووقت الإرسال الحالي
         Message newMessage = new Message(
