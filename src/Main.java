@@ -98,7 +98,7 @@ public class Main {
                                 newNode.next = loggedInUser.contactsHead;
                                 loggedInUser.contactsHead = newNode;
                                 fileManager.saveUsers(userManager.getAllUsers());
-                                System.out.println("Contact added successfully! (" + targetUser.username + " | ID: " + targetId + ")");
+                                System.out.println("Contact added successfully! | ID: " + targetId + ")");
                             }
                         }
                     }
