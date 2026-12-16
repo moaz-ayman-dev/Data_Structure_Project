@@ -40,6 +40,7 @@ public class InboxManager {
             return null;
         }
         Message oldest = favorites.poll();
+        System.out.println("Removed Successfully!");
         
         return oldest;
     }
