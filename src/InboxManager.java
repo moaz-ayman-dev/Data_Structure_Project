@@ -53,7 +53,7 @@ public class InboxManager {
             return;
         }
 
-        //? puts the contacts in a new freshly made arraylist so sorting becomes easier
+        // b7ot el contacts f arraylist gdeda 3shan el tarteeb yb2a ashal
         ArrayList<Contact> list = new ArrayList<>();
         User.ContactNode temp = current.contactsHead;
         while (temp != null) {
@@ -61,17 +61,17 @@ public class InboxManager {
             temp = temp.next;
         }
 
-        //? sorting descending
+        // bnrattib mn el kbeer ll soghayar
         Collections.sort(list, (c1, c2) -> c2.exchangedMessageCount - c1.exchangedMessageCount);
 
-        //& printing whats sorted
+        // bntba3 el contacts b3d ma etrattbt
         for (Contact c : list) {
             System.out.println("Contact ID: " + c.contactId + " | Messages: " + c.exchangedMessageCount);
         }
     }
 
 
-    //! viewing received messages
+    // 3ard el rasayel elly gatly
 
     public void viewReceivedMessages(User current, int contactId) {
         if (current == null || current.receivedMessages.isEmpty()) {
