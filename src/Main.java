@@ -16,49 +16,63 @@ public class Main {
         fileManager.loadFavorites(inboxManager, userManager.getAllUsers());
 
         Scanner scanner = new Scanner(System.in);
-        //hna ana 3mlt 7aga zy wagha tr7ibya ll user b ka'mt e5tyarat 3shan nshof el action el user hy3mlo
-        System.out.println("--Welcome to Saraha!--");
-        System.out.println("1. Register a new account");
-        System.out.println("2. Login to your account");
-        System.out.println("3. Exit!");
-
-        System.out.println("Enter your choice!"); //hna b5li el user y5tar w yd5l el kema mn el arkam ele fo'
-        System.out.print("Your choice is: ");
-        int choice = scanner.nextInt();
-        scanner.nextLine(); //bn3ml dh 3shan mtbwzsh ed5al el nsos el b3d ed5al el rkm
-
         User loggedInUser = null;
-        if (choice == 1) {
-            System.out.print("Enter your username: ");
-            String username = scanner.nextLine();
-            System.out.print("Enter your password: ");
-            String password = scanner.nextLine();
+        int choice = 0;
 
-            boolean isRegistered = userManager.registerUser(username, password);//hna b3ml b'a user gdid b username w password godad
-            if (isRegistered) {
-                fileManager.saveUsers(userManager.getAllUsers());
-                System.out.println("----------------------------------------");
-                System.out.println("Now one step left ahead of us!");
-                System.out.println("Login into your new account!");
+        while (loggedInUser == null && choice != 3) {
+            //hna ana 3mlt 7aga zy wagha tr7ibya ll user b ka'mt e5tyarat 3shan nshof el action el user hy3mlo
+            System.out.println("--Welcome to Saraha!--");
+            System.out.println("1. Register a new account");
+            System.out.println("2. Login to your account");
+            System.out.println("3. Exit!");
+
+            System.out.println("Enter your choice!"); //hna b5li el user y5tar w yd5l el kema mn el arkam ele fo'
+            System.out.print("Your choice is: ");
+            choice = scanner.nextInt();
+            scanner.nextLine(); //bn3ml dh 3shan mtbwzsh ed5al el nsos el b3d ed5al el rkm
+
+            if (choice == 1) {
                 System.out.print("Enter your username: ");
-                username = scanner.nextLine();
+                String username = scanner.nextLine();
                 System.out.print("Enter your password: ");
-                password = scanner.nextLine();
+                String password = scanner.nextLine();
+
+                boolean isRegistered = userManager.registerUser(username, password);//hna b3ml b'a user gdid b username w password godad
+                if (isRegistered) {
+                    fileManager.saveUsers(userManager.getAllUsers());
+                    System.out.println("----------------------------------------");
+                    System.out.println("Now one step left ahead of us!");
+                    System.out.println("Login into your new account!");
+                    System.out.print("Enter your username: ");
+                    username = scanner.nextLine();
+                    System.out.print("Enter your password: ");
+                    password = scanner.nextLine();
+
+                    loggedInUser = userManager.loginUser(username, password);
+                }
+            } else if (choice == 2) {
+                System.out.print("Enter your username: ");
+                String username = scanner.nextLine();
+                System.out.print("Enter your password: ");
+                String password = scanner.nextLine();
 
                 loggedInUser = userManager.loginUser(username, password);
+
+            } else if (choice == 3) {
+                System.out.println("See you later!");
+            } else {
+                System.out.println("Enter a valid number!");
             }
-        } else if (choice == 2) {
-            System.out.print("Enter your username: ");
-            String username = scanner.nextLine();
-            System.out.print("Enter your password: ");
-            String password = scanner.nextLine();
 
-            loggedInUser = userManager.loginUser(username, password);
-
-        } else if (choice == 3) {
-            System.out.println("See you later!");
-        } else {
-            System.out.println("Enter a valid number!");
+            if (loggedInUser == null && choice != 3) {
+                System.out.print("Would you like to retry? (true/false): ");
+                boolean retry = scanner.nextBoolean();
+                scanner.nextLine();
+                if (!retry) {
+                    break;
+                }
+                System.out.println("----------------------------------------");
+            }
         }
         //hna bnt'kd mn el en el user mwgod f3la wla msh mwgod 3ndi
         if (loggedInUser != null) {
@@ -66,12 +80,14 @@ public class Main {
             System.out.println("Your ID is: " + loggedInUser.id);
             System.out.println("----------------------------------------");
             int userChoice = 0;
-            while (userChoice != 5) {
+            while (userChoice != 7) {
                 System.out.println("1. Add a Contact");
                 System.out.println("2. View Contacts and Send a Message");
                 System.out.println("3. View Received Messages");
-                System.out.println("4: View Favourite Messages Menu");
-                System.out.println("5: Logout!");
+                System.out.println("4. View Favourite Messages Menu");
+                System.out.println("5. Remove a Contact");
+                System.out.println("6. Search Contact");
+                System.out.println("7. Logout!");
                 System.out.println("Enter your Choice: ");
                 userChoice = scanner.nextInt();
                 scanner.nextLine();
@@ -109,7 +125,19 @@ public class Main {
                             if (alreadyExists) {
                                 System.out.println("This user is already in your contacts!");
                             } else {
-                                User.ContactNode newNode = new User.ContactNode(new Contact(targetId, 0));
+                                int msgCount = 0;
+                                for (Message m : loggedInUser.receivedMessages) {
+                                    if (m.getSenderId() == targetId) {
+                                        msgCount++;
+                                    }
+                                }
+                                for (Message m : loggedInUser.sentMessages) {
+                                    if (m.getReceiverId() == targetId) {
+                                        msgCount++;
+                                    }
+                                }
+
+                                User.ContactNode newNode = new User.ContactNode(new Contact(targetId, msgCount));
                                 newNode.next = loggedInUser.contactsHead;
                                 loggedInUser.contactsHead = newNode;
                                 fileManager.saveUsers(userManager.getAllUsers());
@@ -118,7 +146,9 @@ public class Main {
                         }
                     }
                 } else if (userChoice == 2) {
-                    inboxManager.viewContactsSorted(loggedInUser);
+                    if (loggedInUser.contactsHead != null) {
+                        inboxManager.viewContactsSorted(loggedInUser);
+                    }
 
                     System.out.println("\n1. Send a Message");
                     System.out.println("2. Undo Last Sent Message");
@@ -135,9 +165,15 @@ public class Main {
                         System.out.print("Enter your message: ");
                         String text = scanner.nextLine();
 
-                        messageManager.sendMessage(loggedInUser.id, receiverId, text);
+                        if (messageManager.sendMessage(loggedInUser.id, receiverId, text)) {
+                            fileManager.saveMessages(userManager.getAllUsers());
+                            fileManager.saveUsers(userManager.getAllUsers());
+                        }
                     } else if (msgChoice == 2) {
-                        messageManager.undoLastSentMessage(loggedInUser.id);
+                        if (messageManager.undoLastSentMessage(loggedInUser.id) != null) {
+                            fileManager.saveMessages(userManager.getAllUsers());
+                            fileManager.saveUsers(userManager.getAllUsers());
+                        }
                     } else if (msgChoice == 3) {
                         messageManager.viewSentMessages(loggedInUser.id);
                     } else if (msgChoice != 4) {
@@ -174,23 +210,79 @@ public class Main {
                             if (msgNum >= 1 && msgNum <= loggedInUser.receivedMessages.size()) {
                                 Message selected = loggedInUser.receivedMessages.get(msgNum - 1);
                                 inboxManager.addFavorite(selected);
+                                fileManager.saveFavorites(inboxManager.favorites);
                             } else {
                                 System.out.println("Invalid message number!");
                             }
                         }
                     } else if (favChoice == 3) {
                         inboxManager.removeOldestFavorite();
+                        fileManager.saveFavorites(inboxManager.favorites);
                     }
                 } else if (userChoice == 5) {
+                    System.out.print("Enter Contact ID to remove: ");
+                    int removeId = scanner.nextInt();
+                    scanner.nextLine();
+
+                    User.ContactNode curr = loggedInUser.contactsHead;
+                    User.ContactNode prev = null;
+                    boolean removed = false;
+                    while (curr != null) {
+                        if (curr.contact.contactId == removeId) {
+                            if (prev == null) {
+                                loggedInUser.contactsHead = curr.next;
+                            } else {
+                                prev.next = curr.next;
+                            }
+                            removed = true;
+                            break;
+                        }
+                        prev = curr;
+                        curr = curr.next;
+                    }
+
+                    if (removed) {
+                        fileManager.saveUsers(userManager.getAllUsers());
+                        System.out.println("Contact removed successfully (messages preserved).");
+                    } else {
+                        System.out.println("NOT FOUND");
+                    }
+                } else if (userChoice == 6) {
+                    System.out.print("Enter Contact ID to search: ");
+                    String input = scanner.nextLine().trim();
+
+                    int searchId;
+                    try {
+                        searchId = Integer.parseInt(input);
+                    } catch (NumberFormatException e) {
+                        System.out.println("NOT FOUND");
+                        System.out.println("----------------------------------------");
+                        continue;
+                    }
+
+                    User.ContactNode curr = loggedInUser.contactsHead;
+                    boolean found = false;
+                    while (curr != null) {
+                        if (curr.contact.contactId == searchId) {
+                            System.out.println("Found: " + curr.contact);
+                            found = true;
+                            break;
+                        }
+                        curr = curr.next;
+                    }
+                    if (!found) {
+                        System.out.println("NOT FOUND");
+                    }
+                } else if (userChoice == 7) {
                     fileManager.saveUsers(userManager.getAllUsers());
                     fileManager.saveMessages(userManager.getAllUsers());
                     fileManager.saveFavorites(inboxManager.favorites);
                     System.out.println("Logged out successfully!");
+                } else {
+                    System.out.println("Invalid choice!");
                 }
                 System.out.println("----------------------------------------");
             }
-        } else if (choice == 1 || choice == 2) {
-            System.out.println("Invalid Username or Password");
         }
         scanner.close();
     }
