@@ -58,6 +58,8 @@ public class MessageManager {
         sender.sentMessages.push(newMessage);
         // إضافة لنهاية LinkedList المستلم في زمن ثابت O(1) بدون إزاحة عناصر
         receiver.receivedMessages.addLast(newMessage);
+        updateContactCount(sender, receiverId, 1);
+        updateContactCount(receiver, senderId, 1);
 
         System.out.println("Message sent successfully! (Message ID: " + newMessage.getId() + ")");
         return true;
@@ -81,7 +83,9 @@ public class MessageManager {
         User receiver = userManager.getUserById(undoneMessage.getReceiverId());
         if (receiver != null) {
             receiver.receivedMessages.remove(undoneMessage);
+            updateContactCount(receiver, senderId, -1);
         }
+        updateContactCount(sender, undoneMessage.getReceiverId(), -1);
 
         System.out.println("Last sent message undone! (Message ID: " + undoneMessage.getId() + ")");
         return undoneMessage;
@@ -143,5 +147,19 @@ public class MessageManager {
             System.out.println(roleLabel + " not found! (ID: " + userId + ")");
         }
         return user;
+    }
+
+    private void updateContactCount(User user, int otherId, int delta) {
+        if (user == null) {
+            return;
+        }
+        User.ContactNode temp = user.contactsHead;
+        while (temp != null) {
+            if (temp.contact.contactId == otherId) {
+                temp.contact.exchangedMessageCount = Math.max(0, temp.contact.exchangedMessageCount + delta);
+                return;
+            }
+            temp = temp.next;
+        }
     }
 }
